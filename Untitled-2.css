@@ -1,0 +1,144 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(120deg, #f6d365 0%, #fda085 100%);
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  background: #fff8f0;
+  padding: 2rem 2.5rem;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  text-align: center;
+  min-width: 320px;
+  margin: 1.5rem 0;
+}
+
+h1 {
+  color: #ff7e5f;
+  margin-bottom: 0.5em;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* Dancing words animation */
+#dancing-heading {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+#dancing-heading span {
+  display: inline-block;
+  animation: dance 1.2s infinite;
+  font-size: 2.1em;
+  font-weight: 700;
+  color: #ff7e5f;
+}
+
+#dancing-heading span:nth-child(1) { animation-delay: 0s; }
+#dancing-heading span:nth-child(2) { animation-delay: 0.05s; }
+#dancing-heading span:nth-child(3) { animation-delay: 0.10s; }
+#dancing-heading span:nth-child(4) { animation-delay: 0.15s; }
+#dancing-heading span:nth-child(5) { animation-delay: 0.20s; }
+#dancing-heading span:nth-child(6) { animation-delay: 0.25s; }
+#dancing-heading span:nth-child(7) { animation-delay: 0.30s; }
+#dancing-heading span:nth-child(8) { animation-delay: 0.35s; }
+#dancing-heading span:nth-child(9) { animation-delay: 0.40s; }
+#dancing-heading span:nth-child(10) { animation-delay: 0.45s; }
+#dancing-heading span:nth-child(11) { animation-delay: 0.50s; }
+#dancing-heading span:nth-child(12) { animation-delay: 0.55s; }
+#dancing-heading span:nth-child(13) { animation-delay: 0.60s; }
+#dancing-heading span:nth-child(14) { animation-delay: 0.65s; }
+#dancing-heading span:nth-child(15) { animation-delay: 0.70s; }
+#dancing-heading span:nth-child(16) { animation-delay: 0.75s; }
+#dancing-heading span:nth-child(17) { animation-delay: 0.80s; }
+#dancing-heading span:nth-child(18) { animation-delay: 0.85s; }
+#dancing-heading span:nth-child(19) { animation-delay: 0.90s; }
+#dancing-heading span:nth-child(20) { animation-delay: 0.95s; }
+#dancing-heading span:nth-child(21) { animation-delay: 1.00s; }
+#dancing-heading span:nth-child(22) { animation-delay: 1.05s; }
+#dancing-heading span:nth-child(23) { animation-delay: 1.10s; }
+#dancing-heading span:nth-child(24) { animation-delay: 1.15s; }
+#dancing-heading span:nth-child(25) { animation-delay: 1.20s; }
+#dancing-heading span:nth-child(26) { animation-delay: 1.25s; }
+#dancing-heading span:nth-child(27) { animation-delay: 1.30s; }
+#dancing-heading span:nth-child(28) { animation-delay: 1.35s; }
+#dancing-heading span:nth-child(29) { animation-delay: 1.40s; }
+#dancing-heading span:nth-child(30) { animation-delay: 1.45s; }
+
+@keyframes dance {
+  0%, 100% { transform: translateY(0); }
+  20% { transform: translateY(-12px) scale(1.1); color: #feb47b; }
+  40% { transform: translateY(0); }
+}
+
+form {
+  margin: 0.5em 0 0 0;
+}
+
+input[type="password"], input[type="text"] {
+  padding: 0.7em;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  margin: 0.5em 0;
+  width: 85%;
+  font-size: 1em;
+  background: #fff;
+  transition: border 0.2s;
+}
+input[type="password"]:focus, input[type="text"]:focus {
+  border: 1.5px solid #ff7e5f;
+  outline: none;
+}
+
+button {
+  background: linear-gradient(90deg, #ff7e5f, #feb47b);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7em 2em;
+  font-size: 1.1em;
+  cursor: pointer;
+  margin-top: 1em;
+  transition: background 0.2s, transform 0.2s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+button:hover {
+  background: linear-gradient(90deg, #feb47b, #ff7e5f);
+  transform: scale(1.05);
+}
+
+.error {
+  color: #d7263d;
+  margin-top: 0.5em;
+  font-size: 1em;
+}
+
+#gallery {
+  margin-top: 1em;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1em;
+  max-width: 800px;
+}
+
+#gallery img {
+  width: 140px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  transition: transform 0.2s;
+}
+#gallery img:hover {
+  transform: scale(1.1);
+}
+
+.hidden {
+  display: none;
+}

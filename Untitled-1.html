@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Fancy Hidden Gallery App</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(120deg, #f6d365 0%, #fda085 100%);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: #fff8f0;
+            padding: 2rem 2.5rem;
+            border-radius: 18px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+            text-align: center;
+            min-width: 320px;
+        }
+        h1 {
+            color: #ff7e5f;
+            margin-bottom: 0.5em;
+        }
+        button {
+            background: linear-gradient(90deg, #ff7e5f, #feb47b);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 0.7em 2em;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 1em;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: linear-gradient(90deg, #feb47b, #ff7e5f);
+        }
+        input[type="password"], input[type="text"] {
+            padding: 0.6em;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            margin: 0.5em 0;
+            width: 80%;
+            font-size: 1em;
+        }
+        #gallery img {
+            width: 120px;
+            margin: 0.5em;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        #gallery {
+            margin-top: 1em;
+        }
+        .hidden {
+            display: none;
+        }
+        .error {
+            color: #d7263d;
+            margin-top: 0.5em;
+        }
+    </style>
+</head>
+<body>
+    <!-- WELCOME PAGE -->
+    <div class="container" id="welcome-page">
+        <h1>Welcome to Your Hidden Gallery</h1>
+        <p>This app keeps your gallery safe and private.<br>Click below to get started!</p>
+        <button onclick="showOTPPage()">Get Started</button>
+    </div>
+
+    <!-- OTP PAGE -->
+    <div class="container hidden" id="otp-page">
+        <h1>Enter One-Time Pin</h1>
+        <form id="otp-form" onsubmit="return checkOTP(event)">
+            <input type="password" id="otp" placeholder="Enter OTP (e.g. 12345)" required>
+            <br>
+            <button type="submit">Submit</button>
+            <div class="error" id="otp-error"></div>
+        </form>
+    </div>
+
+    <!-- CREATE PASSWORD PAGE -->
+    <div class="container hidden" id="create-password-page">
+        <h1>Create Your Password</h1>
+        <form id="create-password-form" onsubmit="return savePassword(event)">
+            <input type="password" id="new-password" placeholder="Create a password" required>
+            <br>
+            <button type="submit">Save Password</button>
+            <div class="error" id="create-password-error"></div>
+        </form>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div class="container hidden" id="login-page">
+        <h1>Login to Gallery</h1>
+        <form id="login-form" onsubmit="return checkPassword(event)">
+            <input type="password" id="login-password" placeholder="Enter your password" required>
+            <br>
+            <button type="submit">Login</button>
+            <div class="error" id="login-error"></div>
+        </form>
+    </div>
+
+    <!-- GALLERY PAGE -->
+    <div class="container hidden" id="gallery-page">
+        <h1>Your Secret Gallery</h1>
+        <input type="file" id="file-input" accept="image/*" multiple style="margin:1em 0;">
+        <button onclick="loadImages()">Sample Pictures</button>
+        <div id="gallery"></div>
+    </div>
+
+    <script>
+        let userPassword = "";
+
+        function showOTPPage() {
+            document.getElementById('welcome-page').classList.add('hidden');
+            document.getElementById('otp-page').classList.remove('hidden');
+        }
+
+        function checkOTP(event) {
+            event.preventDefault 
+            ();
+            const otp = document.getElementById('otp').value;
+            if (otp === '12345') {
+                document.getElementById('otp-page').classList.add('hidden');
+                document.getElementById('create-password-page').classList.remove('hidden');
+                document.getElementById('otp-error').textContent = '';
+            } else {
+                document.getElementById('otp-error').textContent = 'Incorrect OTP. Try again.';
+            }
+            return false;
+        }
+
+        function savePassword(event) {
+            event.preventDefault();
+            const newPassword = document.getElementById('new-password').value;
+            if (newPassword.length < 4) {
+                document.getElementById('create-password-error').textContent = 'Password must be at least 4 characters.';
+                return false;
+            }
+            userPassword = newPassword;
+            document.getElementById('create-password-page').classList.add('hidden');
+            document.getElementById('login-page').classList.remove('hidden');
+            document.getElementById('create-password-error').textContent = '';
+            return false;
+        }
+
+        function checkPassword(event) {
+            event.preventDefault();
+            const loginPassword = document.getElementById('login-password').value;
+            if (loginPassword === userPassword) {
+                document.getElementById('login-page').classList.add('hidden');
+                document.getElementById('gallery-page').classList.remove('hidden');
+                document.getElementById('login-error').textContent = '';
+            } else {
+                document.getElementById('login-error').textContent = 'Incorrect password. Try again.';
+            }
+            return false;
+        }
+
+        document.getElementById('file-input').addEventListener('change', function(event) {
+            const gallery = document.getElementById('gallery');
+            gallery.innerHTML = "";
+            const files = event.target.files;
+            if (files.length === 0) {
+                gallery.innerHTML = "<p>No images selected.</p>";
+                return;
+            }
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                if (!file.type.startsWith('image/')) continue;
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.alt = file.name;
+                    gallery.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>
